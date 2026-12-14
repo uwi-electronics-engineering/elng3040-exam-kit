@@ -69,6 +69,38 @@ window.SYMLAB = (() => {
     no: S('0 0 90 70', '<line x1="6" y1="35" x2="35" y2="35" ' + W + '/><line x1="35" y1="20" x2="35" y2="50" ' + W + '/><line x1="55" y1="20" x2="55" y2="50" ' + W + '/><line x1="55" y1="35" x2="84" y2="35" ' + W + '/>'),
     nc: S('0 0 90 70', '<line x1="6" y1="35" x2="35" y2="35" ' + W + '/><line x1="35" y1="20" x2="35" y2="50" ' + W + '/><line x1="55" y1="20" x2="55" y2="50" ' + W + '/><line x1="55" y1="35" x2="84" y2="35" ' + W + '/><line x1="30" y1="52" x2="60" y2="18" ' + W + '/>')
   };
+
+  // ---------- control symbology (lecture: Instrumentation and Controls Symbology) ----------
+  const io = lab => S('0 0 90 70', '<line x1="4" y1="35" x2="22" y2="35" ' + W + '/><path d="M22,23H58L72,35L58,47H22Z" ' + TH + '/>' + t(45, 40, lab, 'stb'));
+  const ip = S('0 0 90 70', '<circle cx="45" cy="35" r="24" ' + TH + '/><line x1="28" y1="52" x2="62" y2="18" ' + TH + '/>' + t(36, 32, 'I', 'stb') + t(55, 50, 'P', 'stb'));
+  const pipe = (x1, x2) => '<line x1="4" y1="42" x2="' + x1 + '" y2="42" ' + W + '/><line x1="' + x2 + '" y1="42" x2="86" y2="42" ' + W + '/>';
+  const bow = '<path d="M27,32L45,42L27,52Z" ' + TH + '/><path d="M63,32L45,42L63,52Z" ' + TH + '/>';
+  const ACT = {
+    none: '',
+    manual: '<line x1="45" y1="42" x2="45" y2="18" ' + W + '/><line x1="34" y1="18" x2="56" y2="18" ' + W + '/>',
+    pneu: '<line x1="45" y1="42" x2="45" y2="22" ' + W + '/><path d="M32,22A13,13 0 0 1 58,22Z" ' + TH + '/>',
+    motor: '<line x1="45" y1="42" x2="45" y2="24" ' + W + '/><rect x="35" y="6" width="20" height="18" ' + TH + '/>' + t(45, 20, 'M', 'stn'),
+    hyd: '<line x1="45" y1="42" x2="45" y2="24" ' + W + '/><rect x="35" y="6" width="20" height="18" ' + TH + '/>' + t(45, 20, 'H', 'stn'),
+    sol: '<line x1="45" y1="42" x2="45" y2="24" ' + W + '/><rect x="35" y="6" width="20" height="18" ' + TH + '/>' + t(45, 20, 'S', 'stn')
+  };
+  const INNER = {
+    gate: '', globe: '<circle cx="45" cy="42" r="4.5" class="sdot"/>', ball: '<circle cx="45" cy="42" r="5" ' + TH + ' style="fill:var(--bg,#0b0a09)"/>',
+    plug: '<path d="M45,36L51,42L45,48L39,42Z" ' + TH + ' style="fill:var(--bg,#0b0a09)"/>', butterfly: '<line x1="37" y1="52" x2="53" y2="32" ' + W + '/>',
+    needle: '<line x1="45" y1="30" x2="45" y2="54" ' + W + '/>', diaphragm: '<path d="M33,33Q45,24 57,33" ' + TH + ' fill="none"/>'
+  };
+  const valve = (inner, act, extra) => S('0 0 90 70', pipe(27, 63) + bow + (INNER[inner] || '') + ACT[act || 'none'] + (extra || ''));
+  const vv = {
+    check: S('0 0 90 70', '<line x1="4" y1="42" x2="34" y2="42" ' + W + '/><line x1="56" y1="42" x2="86" y2="42" ' + W + '/><line x1="34" y1="26" x2="56" y2="50" ' + W + '/><circle cx="34" cy="26" r="3" class="sdot"/><path d="M47,50L56,50L56,41" ' + W + ' fill="none"/>'),
+    angle: S('0 0 90 70', '<path d="M63,32L45,42L63,52Z" ' + TH + '/><path d="M35,60L55,60L45,42Z" ' + TH + '/><line x1="63" y1="42" x2="86" y2="42" ' + W + '/><line x1="45" y1="60" x2="45" y2="69" ' + W + '/>'),
+    relief: S('0 0 90 70', '<path d="M63,40L45,50L63,60Z" ' + TH + '/><path d="M35,68L55,68L45,50Z" ' + TH + '/><line x1="63" y1="50" x2="86" y2="50" ' + W + '/><line x1="45" y1="50" x2="45" y2="38" ' + W + '/><path d="M45,38L37,34L53,28L37,22L53,16L45,12" ' + W + ' fill="none"/>'),
+    four: S('0 0 90 70', '<path d="M27,26L45,35L27,44Z" ' + TH + '/><path d="M63,26L45,35L63,44Z" ' + TH + '/><path d="M36,17L54,17L45,35Z" ' + TH + '/><path d="M36,53L54,53L45,35Z" ' + TH + '/><line x1="4" y1="35" x2="27" y2="35" ' + W + '/><line x1="63" y1="35" x2="86" y2="35" ' + W + '/>'),
+    pinch: S('0 0 90 70', pipe(27, 63) + bow + '<path d="M30,30Q45,38 60,30M30,54Q45,46 60,54" ' + W + ' fill="none"/>'),
+    gauge: S('0 0 90 70', '<line x1="4" y1="58" x2="86" y2="58" ' + W + '/><line x1="45" y1="58" x2="45" y2="34" ' + W + '/><circle cx="45" cy="22" r="12" ' + TH + '/><line x1="45" y1="22" x2="52" y2="15" ' + W + '/>'),
+    rotameter: S('0 0 90 70', '<line x1="45" y1="4" x2="45" y2="20" ' + W + '/><line x1="45" y1="50" x2="45" y2="66" ' + W + '/><path d="M45,20L56,35L45,50L34,35Z" ' + TH + '/>' + t(45, 39, 'FI', 'stn')),
+    fc: valve('gate', 'pneu', '<path d="M68,14V34M64,29L68,34L72,29" ' + W + ' fill="none"/>' + t(76, 64, 'FC', 'stn')),
+    fo: valve('gate', 'pneu', '<path d="M68,34V14M64,19L68,14L72,19" ' + W + ' fill="none"/>' + t(76, 64, 'FO', 'stn'))
+  };
+  const matrix = (shape, line) => isa(shape, line, '', '');
   const CATS = [
     { id: 'lad', name: 'Ladder instructions', items: [
       ['XIC', 'Examine If Closed (normally-open contact)', lad('XIC'), 'True (passes power) when its bit is 1. Reads like "if the button is pressed / if the sensor is on".', 'Exam: use XIC for start buttons, sensors, timer .DN bits and step bits.', 'XIC(A)OTE(Y)'],
@@ -82,7 +114,7 @@ window.SYMLAB = (() => {
       ['RTO', 'Retentive Timer On', lad('RTO', [null, 5]), 'Like TON, but keeps its accumulated time when the rung goes false. Only a RES clears it.', 'Use for total running time, e.g. "pasteurise for a total of 30 min even if heating pauses".', 'XIC(A)RTO(T1,5)|XIC(B)RES(T1)|XIC(T1.DN)OTE(Y)'],
       ['CTU', 'Count Up', lad('CTU', [null, 3]), 'Adds 1 on each false→true transition of its rung. .DN turns on when ACC ≥ preset.', 'Exam: count flowmeter pulses (1 pulse per 100 L), count batches completed, count bottles.', 'XIC(A)CTU(C1,3)|XIC(B)RES(C1)|XIC(C1.DN)OTE(Y)'],
       ['RES', 'Reset', lad('RES'), 'Clears a timer or counter: ACC = 0 and .DN off.', 'Exam: "batch counter only reset when PB3 is pressed" → XIC(PB3) RES(C_Batch).', 'XIC(A)CTU(C1,3)|XIC(B)RES(C1)|XIC(C1.DN)OTE(Y)'],
-      ['GRT', 'Greater Than (A > B)', lad('GRT', [null, 50]), 'A condition: true when Source A is bigger than Source B. Used on analogue values.', 'Exam: GRT(TT01,10) for "temperature not less than 10 °C" style checks; also LES, GEQ, LEQ, EQU, NEQ.', 'GRT(V,50)OTE(Y)'],
+      ['GRT', 'Greater Than (A > B)', lad('GRT', [null, 50]), 'A condition: true when Source A is bigger than Source B. Used on analogue values.', 'Exam: GRT(PT04,3) for "vent above 3 bar"; for "not less than 10 °C" use GEQ(TT01,10). Also LES, LEQ, EQU, NEQ.', 'GRT(V,50)OTE(Y)'],
       ['LES', 'Less Than (A < B)', lad('LES', [null, 50]), 'True when Source A is smaller than Source B.', 'Exam: LES(TT01,10) → product cold enough → send to storage.', 'LES(V,50)OTE(Y)'],
       ['EQU', 'Equal (A = B)', lad('EQU', [null, 50]), 'True when the two values are exactly equal. Careful with analogue values: they are rarely exactly equal; prefer GEQ/LEQ.', '', 'EQU(V,50)OTE(Y)'],
       ['MOV', 'Move', S('0 0 90 70', '<line x1="0" y1="35" x2="12" y2="35" ' + W + '/><line x1="78" y1="35" x2="90" y2="35" ' + W + '/><rect x="12" y="18" width="66" height="34" rx="3" class="lbox"/>' + t(45, 33, 'MOV', 'lop') + t(45, 46, 'A → B', 'lv')), 'When the rung is true, copies Source into Dest.', 'Exam: move the HMI volume entry into a counter preset: MOV(HMI_Vol_Pulses, C_Water.PRE).', 'XIC(A)MOV(V,Dest)'],
@@ -139,6 +171,57 @@ window.SYMLAB = (() => {
       ['Fuse', 'Fuse', el.fuse, 'One-time short-circuit protection.', ''],
       ['VFD', 'Variable frequency drive', el.vfd, 'Converts fixed 50/60 Hz supply into variable frequency and voltage to control motor speed (e.g. P2 at 6600 L/h in 2019).', ''],
       ['Earth', 'Earth / ground (PE)', el.earth, 'Protective earth. Motor frames and cable shields connect here (shields at ONE end only).', '']
+    ] },
+    { id: 'ctrl', name: 'Control symbology', items: [
+      ['Tag anatomy', 'Reading a tag: FIC 55', isa('circle', 'single', 'FIC', '55'), 'Upper line = function letters (ISA S5.1): F = variable measured (flow), I = what it does (indicate), C = instrument type (controller). Lower line = loop number 55. The single line says it is board-mounted on the main panel.', 'Exam: "What does LIT 021 mean?" → Level Indicating Transmitter, loop 021. Name each letter in order, then the loop number.'],
+      ['PDIT 1703', 'Pressure Differential Indicating Transmitter', isa('circle', 'none', 'PDIT', '1703'), 'Four letters: the 2nd letter (D) modifies the 1st (P), so it measures a pressure DIFFERENCE, e.g. across a strainer, shows it, and transmits it. Rule of thumb: with 4 letters the 2nd is a modifier; with 3 it usually is not.', 'The lecture\'s worked example; the mid-semester asked "PIDT 021".'],
+      ['PI', 'Pressure Indicator (indicates only)', isa('circle', 'none', 'PI', '1234'), 'Shows the value locally, e.g. a pressure gauge. No signal is sent anywhere.', ''],
+      ['PT', 'Pressure Transmitter (transmits only)', isa('circle', 'none', 'PT', '1234'), 'Sends the measurement (4–20 mA or fieldbus) to the control system but has no local display.', ''],
+      ['PIT', 'Pressure Indicating Transmitter', isa('circle', 'none', 'PIT', '1234'), 'Indicates locally AND transmits. Same pattern: AIT (analyser), LIT (level), TIT (temperature).', ''],
+      ['TE', 'Temperature Element (primary sensor)', isa('circle', 'none', 'TE', '1234'), 'The sensing element itself, e.g. an RTD or thermocouple. FE = flow element (orifice plate).', ''],
+      ['TC', 'Temperature Controller', isa('circle', 'single', 'TC', '65'), 'Compares the temperature with a set point and drives an output. TIC = temperature indicating controller; PIC = pressure indicating controller.', ''],
+      ['PRC', 'Pressure Recording Controller', isa('circle', 'single', 'PRC', '40'), 'R = record (logs the value over time); C = controller. TR, FR, LR are recorders.', ''],
+      ['LA', 'Level Alarm', isa('circle', 'single', 'LA', '25'), 'A = alarm. LAH / LAL would be level alarm high / low.', ''],
+      ['LG', 'Level Gauge (sight glass)', isa('circle', 'none', 'LG', '1234'), 'G = glass / gauge: a direct-reading level glass on the tank.', ''],
+      ['XV', 'Actuated (on/off) valve', isa('circle', 'none', 'XV', '1234'), 'An automatically actuated valve. SV = solenoid valve.', ''],
+      ['HS', 'Hand Switch', isa('circle', 'none', 'HS', '1234'), 'H = hand (manually operated), S = switch: e.g. a local start/stop station for a pump.', ''],
+      ['SC', 'Speed Controller', isa('circle', 'none', 'SC', '1234'), 'S = speed: e.g. the speed loop of a VFD.', ''],
+      ['ZSC / ZSO', 'Limit (position) switch closed / open', isa('circle', 'none', 'ZSC', '1234'), 'Z = position. ZSC proves a valve is fully closed, ZSO that it is fully open: the "feedback" the PLC reads.', ''],
+      ['VS / PS', 'Vibration switch / pressure switch', isa('circle', 'none', 'VS', '1234'), 'S after the variable = switch: a contact that changes state at a set value (e.g. high vibration trips a pump).', ''],
+      ['I/P', 'Current-to-pressure transducer', ip, 'Converts a 4–20 mA controller output into a 3–15 psi air signal for a pneumatic control valve. Tagged ?Y, e.g. FY, TY.', 'In the flow-loop and jacketed-reactor P&IDs: FC → FY (I/P) → FV.'],
+      ['Screen, field', 'Graphic on a field screen', matrix('hmi', 'none'), 'Circle in a square with no line: a graphic on a screen out in the field (1 star: rarely used).', 'The full what/where table: 4 locations × (instrument, screen graphic).'],
+      ['Screen, hidden', 'Hidden / password-protected graphic', matrix('hmi', 'dashed'), 'Circle in a square with a dashed line: part of the control system that is hidden or password protected (settings nobody should need to touch).', ''],
+      ['DI', 'Digital input to the PLC', io('DI'), 'I/O symbols are always drawn from the PLC\'s point of view. DI: a switch or contact signal coming INTO an input card (e.g. a level switch).', ''],
+      ['DO', 'Digital output from the PLC', io('DO'), 'An on/off signal going OUT to a field device: pump starter, solenoid valve, lamp.', ''],
+      ['AI', 'Analogue input to the PLC', io('AI'), 'A 4–20 mA signal coming IN from a transmitter (e.g. TT01).', ''],
+      ['AO', 'Analogue output from the PLC', io('AO'), 'A 4–20 mA signal going OUT, e.g. to an I/P converter or a VFD speed reference.', ''],
+      ['MB', 'Modbus communications', io('MB'), 'A digital network link (Modbus) instead of hard-wired I/O.', ''],
+      ['KT', 'K-type thermocouple input', io('KT'), 'A thermocouple wired to a special thermocouple input card.', '']
+    ] },
+    { id: 'valves', name: 'Valve & actuator symbols', items: [
+      ['Gate', 'Gate valve', valve('gate'), 'Plain bow-tie: an isolating valve, fully open or fully closed.', 'Valve symbols vary most between companies: always check the lead sheet.'],
+      ['Globe', 'Globe valve', valve('globe'), 'Bow-tie with a solid dot: good for throttling (regulating) flow, so most control valves are globe bodies.', ''],
+      ['Ball', 'Ball valve', valve('ball'), 'Bow-tie with an open circle: quarter-turn on/off valve.', ''],
+      ['Plug', 'Plug valve', valve('plug'), 'Bow-tie with a small diamond/plug inside: quarter-turn valve with a tapered plug.', ''],
+      ['Butterfly', 'Butterfly valve', valve('butterfly'), 'Bow-tie with a slash (the disc): compact quarter-turn valve for large pipes.', ''],
+      ['Needle', 'Needle valve', valve('needle'), 'Fine-adjustment valve for small flows, e.g. instrument lines.', ''],
+      ['Diaphragm', 'Diaphragm valve', valve('diaphragm'), 'A flexible diaphragm closes on a weir: good for slurries and hygienic (food) service.', ''],
+      ['Check', 'Check (non-return) valve', vv.check, 'Lets flow pass in one direction only; stops backflow (e.g. on pump discharges).', ''],
+      ['Angle', 'Angle valve', vv.angle, 'Inlet and outlet at 90°.', ''],
+      ['Relief', 'Relief / safety valve', vv.relief, 'Spring-loaded angle valve that opens automatically above a set pressure. Relief = liquids; safety (PSV) = gases.', 'The 2019 aseptic tank\'s pressure relief.'],
+      ['Three-way', 'Three-way valve', eq.v3, 'Sends flow one of two ways: the divert valve after the heat exchanger in every juice/milk question.', ''],
+      ['Four-way', 'Four-way valve', vv.four, 'Four ports, used to reverse flow (e.g. hydraulic cylinders).', ''],
+      ['Pinch', 'Pinch valve', vv.pinch, 'A flexible sleeve squeezed shut: used for abrasive slurries.', ''],
+      ['Manual act.', 'Manually operated (handwheel)', valve('gate', 'manual'), 'The T on the stem is a handwheel: an operator opens it by hand.', ''],
+      ['Pneumatic act.', 'Pneumatic (diaphragm) actuator', valve('globe', 'pneu'), 'The dome is a diaphragm actuator driven by instrument air (3–15 psi from an I/P). Exam papers: "all control valves are pneumatic".', ''],
+      ['Motor act.', 'Motor-operated valve (MOV)', valve('gate', 'motor'), 'Box with M: an electric motor actuator.', ''],
+      ['Hydraulic act.', 'Hydraulic actuator', valve('gate', 'hyd'), 'Box with H: an oil-pressure actuator for large valves.', ''],
+      ['Solenoid act.', 'Solenoid valve', valve('gate', 'sol'), 'Box with S: an electrically switched on/off valve, driven by a PLC digital output.', ''],
+      ['FC', 'Fail Closed (air-to-open)', vv.fc, 'On loss of air or power the valve CLOSES (arrow towards the seat). Use FC wherever stopping the flow is the safe state, e.g. steam to a jacket, water inlets ("valves are normally closed").', 'Instrument abbreviations on the lead sheet: FC fail closed, FO fail open, FL fail last (stays put).'],
+      ['FO', 'Fail Open (air-to-close)', vv.fo, 'On loss of air the valve OPENS: e.g. cooling water to a reactor, where losing cooling would be dangerous.', ''],
+      ['Gauge', 'Pressure gauge', vv.gauge, 'A local dial gauge on an instrument connection (tag PI).', ''],
+      ['Rotameter', 'Rotameter (variable-area flowmeter)', vv.rotameter, 'A float in a tapered glass tube shows flow locally (tag FI).', ''],
+      ['Orifice', 'Orifice plate', eq.orifice, 'Primary flow element (FE): the pressure drop across it is measured by a PDT/FT.', '']
     ] }
   ];
   const ALL = [].concat(...CATS.map(c => c.items.map(i => ({ cat: c.id, catName: c.name, key: i[0], name: i[1], svg: i[2], txt: i[3], tip: i[4], demo: i[5] }))));
@@ -158,9 +241,14 @@ window.SYMLAB = (() => {
     { d: 'Pressure Indicator, loop 134, on a local sub-panel', l: 'PI', n: '134', loc: 'sub' },
     { d: 'Temperature Converter (I/P relay), loop 100, in the field', l: 'TY', n: '100', loc: 'field' },
     { d: 'Analysis Indicating Transmitter (e.g. conductivity), loop 7, in the field', l: 'AIT', n: '7', loc: 'field' },
-    { d: 'Speed Controller (VFD speed loop), loop 2, on the main panel', l: 'SC', n: '2', loc: 'main' }
+    { d: 'Speed Controller (VFD speed loop), loop 2, on the main panel', l: 'SC', n: '2', loc: 'main' },
+    { d: 'Pressure Recording Controller, loop 40, on the main control panel', l: 'PRC', n: '40', loc: 'main' },
+    { d: 'Level Alarm, loop 25, on the main control panel', l: 'LA', n: '25', loc: 'main' },
+    { d: 'Temperature Element (the sensor itself), loop 3, in the field', l: 'TE', n: '3', loc: 'field' },
+    { d: 'Temperature Indicating Transmitter, loop 4348, mounted behind the panel (inaccessible)', l: 'TIT', n: '4348', loc: 'hidden' },
+    { d: 'Pressure Indicating Controller, loop 105, as a graphic on the main operator screen', l: 'PIC', n: '105', loc: 'hmi' }
   ];
-  const LOCS = { field: ['circle', 'none', 'Field'], main: ['circle', 'single', 'Main panel'], sub: ['circle', 'double', 'Sub-panel'], hmi: ['hmi', 'single', 'Screen (main)'], hmisub: ['hmi', 'double', 'Screen (sub-panel)'] };
+  const LOCS = { field: ['circle', 'none', 'Field'], main: ['circle', 'single', 'Main panel'], sub: ['circle', 'double', 'Sub-panel'], hidden: ['circle', 'dashed', 'Behind panel'], hmi: ['hmi', 'single', 'Screen (main)'], hmisub: ['hmi', 'double', 'Screen (sub-panel)'] };
 
   function build(root) {
     let mode = 'explore', cat = 'lad', cur = null, demo = null, demoTimer = 0, round = null, tagT = null;
