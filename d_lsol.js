@@ -6,8 +6,7 @@ window.LSOL = (() => { const S = (c, r) => ({ c, r }); return {
 
 /* ---------------- Final Dec 2025 (and Dec 2023): juice blending ---------------- */
 juice: [
-  S('Start (PB1) is only accepted when the system is idle (no step active).', 'XIC(PB1_Start)XIO(S1_Fill)XIO(S2_Circ)XIO(S3_Mix)XIO(S4_Empty)XIO(S5_Xfer)OTL(S1_Fill)'),
-  S('On Start: clear the water counter, work out how many 100 L pulses the operator asked for, and switch off last batch\'s green LED.', 'XIC(PB1_Start)[RES(C_Water),DIV(HMI_Water_L,100,Water_Pulses),OTU(LED_Green)]'),
+  S('Start (PB1): latch step 1, clear the water counter, convert the litres entered into 100 L pulses, and switch off last batch\'s green LED. Assumption: PB1 is only pressed when the system is idle.', 'XIC(PB1_Start)[OTL(S1_Fill),RES(C_Water),DIV(HMI_Water_L,100,Water_Pulses),OTU(LED_Green)]'),
   S('Step 1, fill RT1 with water: open the inlet valve V01.', 'XIC(S1_Fill)OTE(V01)'),
   S('Count FT01 pulses (1 pulse = 100 L). The preset is the operator\'s volume ÷ 100.', 'XIC(S1_Fill)XIC(FT01)CTU(C_Water,Water_Pulses)'),
   S('All water added → go to step 2 (circulate).', 'XIC(S1_Fill)XIC(C_Water.DN)OTL(S2_Circ)'),
