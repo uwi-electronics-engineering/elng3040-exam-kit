@@ -1,53 +1,53 @@
 Object.assign(window.PIDS, {
   /* May 2024 chocolate milk */
-  choc: { w: 1000, h: 595, label: 'Chocolate milk P&ID', items: [
-    ['text', 20, 58, 'Water', 'plab', 'start'], ['line', [[20, 70], [150, 70], [150, 120]], 'main', true], ['valve', 75, 70, 'V01', { t: 'ctrl', ly: 94 }], ['bub', 118, 30, 'FT', '01', 'field'], ['line', [[118, 49], [118, 70]], 'minor'],
+  choc: { w: 1000, h: 640, label: 'Chocolate milk P&ID', items: [
+    ['text', 20, 58, 'Water', 'plab', 'start'], ['line', [[20, 70], [190, 70], [190, 120]], 'main', true], ['valve', 75, 70, 'V01', { t: 'ctrl', ly: 94 }], ['bub', 118, 30, 'FT', '01', 'field'], ['line', [[118, 49], [118, 70]], 'minor'],
     ['tank', 80, 120, 140, 140, 'Dissolving', { sub: 'tank (sugar)', agit: 'M01', level: 0.5 }], ['text', 260, 112, 'sugar (manual)', 'psub'],
-    ['bub', 252, 245, 'LS', '01', 'field'], ['line', [[220, 245], [233, 245]], 'minor'],
-    ['line', [[150, 260], [150, 300], [265, 300]], 'main'], ['pump', 280, 300, 'P1', 'r'], ['line', [[303, 285], [450, 285], [450, 330]], 'main', true],
-    ['text', 20, 378, 'Water', 'plab', 'start'], ['line', [[20, 390], [150, 390], [150, 410]], 'main', true], ['valve', 75, 390, 'V02', { t: 'ctrl', ly: 414 }], ['bub', 118, 350, 'FT', '02', 'field'], ['line', [[118, 369], [118, 390]], 'minor'],
-    ['tank', 80, 410, 140, 110, 'Cooking', { sub: 'tank (chocolate)', jacket: true, level: 0.5 }],
-    ['line', [[270, 440], [227, 440]], 'minor', true], ['valve', 285, 440, 'V03', { t: 'ctrl', ly: 420, lx: 310 }], ['text', 312, 444, 'steam', 'psub', 'start'],
-    ['bub', 252, 500, 'LS', '02', 'field'], ['line', [[220, 500], [233, 500]], 'minor'],
-    ['line', [[150, 520], [150, 545], [345, 545]], 'main'], ['pump', 360, 545, 'P2', 'r'], ['line', [[383, 530], [420, 530], [420, 460]], 'main', true],
+    ['bub', 252, 245, 'LSL', '01', 'field'], ['line', [[220, 245], [233, 245]], 'minor'],
+    ['line', [[150, 260], [150, 300], [265, 300]], 'main'], ['pump', 280, 300, 'P1', 'r'], ['line', [[303, 285], [425, 285], [425, 330]], 'main', true],
+    ['text', 20, 378, 'Water', 'plab', 'start'], ['line', [[20, 390], [150, 390], [150, 440]], 'main', true], ['valve', 75, 390, 'V02', { t: 'ctrl', ly: 414 }], ['bub', 118, 350, 'FT', '02', 'field'], ['line', [[118, 369], [118, 390]], 'minor'],
+    ['tank', 80, 440, 140, 95, 'Cooking', { sub: 'tank (chocolate)', jacket: true, level: 0.5 }],
+    ['line', [[270, 475], [227, 475]], 'minor', true], ['valve', 285, 475, 'V03', { t: 'ctrl', ly: 501 }], ['text', 300, 479, 'steam', 'psub', 'start'],
+    ['bub', 252, 520, 'LSL', '02', 'field'], ['line', [[220, 520], [233, 520]], 'minor'],
+    ['line', [[150, 535], [150, 560], [345, 560]], 'main'], ['pump', 360, 560, 'P2', 'r'], ['line', [[383, 545], [420, 545], [420, 460]], 'main', true],
     ['tank', 400, 330, 140, 130, 'Mixing', { sub: 'tank', agit: 'M02', level: 0.5 }],
-    ['bub', 572, 445, 'LS', '03', 'field'], ['line', [[540, 445], [553, 445]], 'minor'],
+    ['bub', 572, 445, 'LSL', '03', 'field'], ['line', [[540, 445], [553, 445]], 'minor'],
     ['line', [[500, 460], [500, 500], [625, 500]], 'main'], ['pump', 640, 500, 'P3', 'r'], ['line', [[663, 485], [690, 485], [690, 415], [718, 415]], 'main', true],
     ['hx', 740, 400, 'HX'], ['line', [[762, 385], [850, 385], [850, 320]], 'main', true], ['tank', 800, 180, 130, 140, 'Storage', { sub: 'tank', level: 0.4 }],
     ['bub', 805, 345, 'TT', '01', 'field'], ['line', [[805, 364], [805, 385]], 'minor'],
     ['line', [[820, 440], [762, 440], [762, 415]], 'minor', true], ['valve', 835, 440, 'V04', { t: 'ctrl', ly: 470 }], ['text', 860, 444, 'ice water', 'psub', 'start'],
     ['bub', 900, 80, 'WL', '01', 'hmi'], ['text', 900, 118, 'warning light', 'psub'], ['bub', 820, 80, 'PLC', '', 'plc'],
-    ['text', 620, 140, 'HMI: PB_Start, PB01 (sugar added), PB02 (powder added)', 'psub']
+    ['text', 620, 140, 'HMI: PB_Start, PB01 (sugar added), PB02 (powder added)', 'psub'], ['text', 20, 625, 'Note: all valves pneumatic, fail closed. Each is opened by a PLC output through a solenoid pilot (XY) or I/P: dashed line to the pilot, // air to the valve (typical, not all drawn).', 'psub', 'start']
   ] },
   /* Dec 2019 UHT milk */
-  milk: { w: 1000, h: 500, label: 'Milk sterilisation P&ID', items: [
-    ['box', 20, 160, 90, 60, 'Tanker'], ['line', [[110, 205], [155, 205]], 'main'], ['pump', 170, 205, 'P1', 'r'], ['line', [[193, 190], [300, 190], [300, 150], [330, 150]], 'main', true],
-    ['valve', 255, 190, 'CV1', { t: 'ctrl', ly: 214 }], ['bub', 255, 120, 'LIC', '01', 'hmi'], ['line', [[255, 142], [255, 164]], 'elec'],
+  milk: { w: 1000, h: 505, label: 'Milk sterilisation P&ID', items: [
+    ['box', 20, 160, 90, 60, 'Tanker'], ['line', [[110, 205], [155, 205]], 'main'], ['pump', 170, 205, 'P1', 'r'], ['line', [[193, 190], [330, 190]], 'main', true],
+    ['valve', 255, 190, 'CV1', { t: 'ctrl', ly: 214 }], ['bub', 170, 110, 'LIC', '01', 'hmi'], ['bub', 255, 110, 'LY', '01', 'field'], ['line', [[192, 110], [236, 110]], 'elec'], ['line', [[255, 129], [255, 152]], 'pneu'],
     ['text', 380, 74, 'water (sterilise)', 'psub', 'start'], ['line', [[300, 80], [370, 80], [370, 120]], 'main', true], ['valve', 330, 80, 'XV01', { t: 'sol', ly: 104 }],
-    ['tank', 330, 120, 120, 170, 'Holding', { sub: 'tank 50 %', level: 0.5 }], ['bub', 480, 200, 'LT', '01', 'field'], ['line', [[450, 200], [461, 200]], 'minor'], ['line', [[480, 181], [480, 160], [277, 160], [277, 130]], 'elec'],
+    ['tank', 330, 120, 120, 170, 'Holding', { sub: 'tank 50 %', level: 0.5 }], ['bub', 480, 200, 'LT', '01', 'field'], ['line', [[450, 200], [461, 200]], 'minor'], ['line', [[480, 181], [480, 160], [300, 160], [300, 140], [170, 140], [170, 132]], 'elec'],
     ['line', [[390, 290], [390, 340], [455, 340]], 'main'], ['pump', 470, 340, 'P2', 'r'], ['text', 470, 395, 'on VFD, 6600 L/h', 'psub'], ['line', [[493, 325], [560, 325], [560, 295], [598, 295]], 'main', true],
-    ['hx', 620, 280, 'H1'], ['line', [[690, 330], [642, 330], [642, 295]], 'minor', true], ['valve', 705, 330, 'CV2', { t: 'ctrl', ly: 360 }], ['text', 730, 334, 'steam', 'psub', 'start'],
-    ['line', [[642, 265], [730, 265]], 'main'], ['bub', 690, 225, 'TT', '01', 'field'], ['line', [[690, 244], [690, 265]], 'minor'], ['bub', 610, 190, 'TIC', '01', 'hmi'], ['line', [[671, 220], [632, 200]], 'elec'], ['line', [[588, 190], [560, 190], [560, 240], [705, 240], [705, 304]], 'elec'],
+    ['hx', 620, 280, 'H1'], ['line', [[690, 330], [642, 330], [642, 295]], 'minor', true], ['valve', 705, 330, 'CV2', { t: 'ctrl', ly: 360 }], ['text', 705, 390, 'steam in', 'psub'],
+    ['line', [[642, 265], [730, 265]], 'main'], ['bub', 690, 225, 'TT', '01', 'field'], ['line', [[690, 244], [690, 265]], 'minor'], ['bub', 610, 190, 'TIC', '01', 'hmi'], ['line', [[671, 220], [632, 200]], 'elec'], ['line', [[588, 190], [575, 190], [575, 365], [631, 365]], 'elec'], ['bub', 650, 365, 'TY', '01', 'field'], ['line', [[669, 365], [681, 365], [681, 302], [693, 302]], 'pneu'],
     ['valve', 750, 265, 'XV03', { t: '3way', ly: 243, lx: 778 }], ['line', [[760, 265], [860, 265], [860, 220]], 'main', true],
     ['line', [[750, 285], [750, 440], [410, 440], [410, 290]], 'main', true], ['text', 580, 432, 'diversion line (< 140 °C)', 'psub'],
     ['tank', 800, 100, 130, 120, 'Aseptic', { sub: 'tank 3 bar', round: true, level: 0.3 }], ['bub', 965, 150, 'HLS', '01', 'field'], ['line', [[930, 150], [946, 150]], 'minor'],
-    ['text', 700, 54, 'sterile air', 'psub', 'start'], ['line', [[700, 64], [835, 64], [835, 100]], 'main', true], ['bub', 905, 40, 'PT', '04', 'field'], ['line', [[905, 59], [905, 100]], 'minor'],
-    ['line', [[880, 100], [880, 80], [960, 80], [960, 60]], 'main', true], ['valve', 930, 80, 'PV04', { t: 'ctrl', ly: 104, lx: 915 }],
-    ['bub', 160, 420, 'PLC', '', 'plc'], ['text', 160, 470, 'HMI: Sterilise, Production, Stop', 'psub']
+    ['text', 700, 54, 'sterile air', 'psub', 'start'], ['line', [[700, 64], [835, 64], [835, 100]], 'main', true], ['bub', 870, 40, 'PT', '04', 'field'], ['line', [[870, 59], [870, 100]], 'minor'],
+    ['line', [[905, 100], [905, 80], [990, 80], [990, 60]], 'main', true], ['valve', 950, 80, 'PV04', { t: 'ctrl', ly: 104 }],
+    ['bub', 160, 420, 'PLC', '', 'plc'], ['text', 160, 470, 'HMI: Sterilise, Production, Stop', 'psub'], ['text', 20, 492, 'LY/TY = I/P converters (4–20 mA → 3–15 psi) for the pneumatic control valves CV1, CV2; XV01 is a solenoid valve (S) switched directly by a PLC output.', 'psub', 'start']
   ] },
   /* Mid-semester grape juice */
-  grape: { w: 900, h: 440, label: 'Grape juice blending P&ID', items: [
+  grape: { w: 900, h: 470, label: 'Grape juice blending P&ID', items: [
     ['tank', 40, 90, 130, 170, 'Tank 1', { sub: 'grape syrup', level: 0.7 }],
     ['line', [[105, 260], [105, 300], [205, 300]], 'main'], ['line', [[175, 300], [175, 380], [205, 380]], 'main'], ['dot', 175, 300],
     ['pump', 220, 300, 'P1', 'r'], ['pump', 220, 380, 'P2', 'r'], ['line', [[243, 285], [300, 285], [300, 365], [243, 365]], 'main'], ['dot', 300, 285],
-    ['line', [[300, 285], [300, 60], [470, 60], [470, 120]], 'main', true],
-    ['bub', 360, 240, 'YS', '01', 'field'], ['line', [[341, 240], [243, 290]], 'elec'], ['text', 385, 244, 'P1 run feedback', 'psub', 'start'], ['bub', 360, 410, 'YS', '02', 'field'], ['line', [[341, 410], [235, 392]], 'elec'], ['text', 385, 414, 'P2 run feedback', 'psub', 'start'],
+    ['line', [[300, 285], [300, 60], [432, 60], [432, 120]], 'main', true],
+    ['bub', 360, 240, 'YS', '01', 'field'], ['line', [[341, 240], [243, 290]], 'elec'], ['text', 360, 274, 'P1_FB (running)', 'psub'], ['bub', 360, 405, 'YS', '02', 'field'], ['line', [[341, 405], [235, 392]], 'elec'], ['text', 405, 409, 'P2_FB (running)', 'psub', 'start'],
     ['text', 650, 40, 'Water', 'plab', 'start'], ['line', [[640, 50], [520, 50], [520, 120]], 'main', true], ['valve', 590, 50, 'V1', { t: 'ctrl', ly: 74 }],
     ['tank', 420, 120, 160, 190, 'Tank 2', { sub: 'blend tank', agit: 'Mixer', level: 0.7 }],
-    ['bub', 615, 175, 'LSH', '01', 'field'], ['line', [[580, 175], [596, 175]], 'minor'], ['text', 643, 179, '70 %', 'psub', 'start'],
+    ['bub', 615, 175, 'HLS', '01', 'field'], ['line', [[580, 175], [596, 175]], 'minor'], ['text', 643, 179, '70 %', 'psub', 'start'],
     ['bub', 615, 290, 'LSL', '01', 'field'], ['line', [[580, 290], [596, 290]], 'minor'],
     ['line', [[500, 310], [500, 370], [605, 370]], 'main'], ['pump', 620, 370, 'P3', 'r'], ['line', [[643, 355], [720, 355]], 'main', true], ['text', 730, 359, 'product out', 'pt', 'start'],
-    ['bub', 790, 120, 'PLC', '', 'plc'], ['bub', 790, 210, 'HMI', '', 'hmi'], ['text', 790, 260, 'Start · Transfer Out · green light', 'psub']
+    ['bub', 790, 120, 'PLC', '', 'plc'], ['bub', 790, 210, 'HMI', '', 'hmi'], ['text', 790, 260, 'Start · Transfer Out · green light', 'psub'], ['text', 20, 458, 'Note: V1 pneumatic, fail closed, opened by a PLC output through a solenoid pilot (XY01) and instrument air; YS = run-status switch.', 'psub', 'start']
   ] },
   /* Mock 1: bottling line */
   bottle: { w: 900, h: 330, label: 'Bottling line P&ID', items: [
@@ -69,15 +69,15 @@ Object.assign(window.PIDS, {
     ['bub', 800, 110, 'PLC', '', 'plc'], ['text', 760, 160, 'SS_Auto · PB_Reset', 'psub'], ['text', 760, 176, 'run feedback PA_FB / PB_FB', 'psub']
   ] },
   /* Mock 3: rum fermentation */
-  rum: { w: 900, h: 380, label: 'Rum fermenter P&ID', items: [
-    ['text', 20, 58, 'Molasses wash', 'plab', 'start'], ['line', [[20, 70], [230, 70], [230, 110]], 'main', true], ['valve', 150, 70, 'V01', { t: 'ctrl', ly: 94 }], ['bub', 195, 30, 'FT', '01', 'field'], ['line', [[195, 49], [195, 70]], 'minor'],
+  rum: { w: 900, h: 405, label: 'Rum fermenter P&ID', items: [
+    ['text', 20, 58, 'Molasses wash', 'plab', 'start'], ['line', [[20, 70], [195, 70], [195, 110]], 'main', true], ['valve', 155, 70, 'V01', { t: 'ctrl', ly: 94 }], ['bub', 110, 30, 'FT', '01', 'field'], ['line', [[110, 49], [110, 70]], 'minor'],
     ['tank', 160, 110, 150, 190, 'FV-01', { sub: 'fermenter', agit: 'M01', jacket: true, level: 0.6 }],
     ['bub', 360, 160, 'TT', '01', 'field'], ['line', [[317, 160], [341, 160]], 'minor'],
     ['line', [[420, 240], [317, 240]], 'minor', true], ['valve', 440, 240, 'CWV', { t: 'ctrl', ly: 270 }], ['text', 465, 244, 'cooling water', 'psub', 'start'],
     ['bub', 345, 285, 'LSL', '01', 'field'], ['line', [[310, 285], [326, 285]], 'minor'],
     ['line', [[235, 300], [235, 340], [445, 340]], 'main'], ['pump', 460, 340, 'P01', 'r'], ['line', [[483, 325], [600, 325], [600, 300]], 'main', true],
     ['tank', 560, 170, 130, 130, 'Still feed', { sub: 'tank', level: 0.3 }], ['bub', 725, 190, 'LSH', '02', 'field'], ['line', [[690, 190], [706, 190]], 'minor'],
-    ['bub', 790, 80, 'PLC', '', 'plc'], ['text', 790, 130, 'PB_Start · PB_Yeast · Alarm_HT', 'psub']
+    ['bub', 790, 80, 'PLC', '', 'plc'], ['text', 790, 130, 'PB_Start · PB_Yeast · Alarm_HT', 'psub'], ['text', 20, 396, 'Note: V01 and CWV pneumatic, fail closed (CWV could be fail-open for cooling safety); each opened by a PLC output through a solenoid pilot (XY).', 'psub', 'start']
   ] },
   /* Mock 4: alumina slurry tank */
   slurry: { w: 900, h: 380, label: 'Slurry and caustic tank P&ID', items: [

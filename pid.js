@@ -18,9 +18,10 @@ window.PIDD = (() => {
     let g = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.round ? 14 : 4) + '" class="peq"/>';
     if (o.level != null) g += '<rect x="' + (x + 2) + '" y="' + (y + h - h * o.level) + '" width="' + (w - 4) + '" height="' + (h * o.level - 2) + '" class="pliq"/>';
     if (o.jacket) g += '<rect x="' + (x - 7) + '" y="' + (y + 14) + '" width="' + (w + 14) + '" height="' + (h - 28) + '" rx="3" class="pjk"/>';
-    if (o.agit) { const cx = x + w / 2; g += '<line x1="' + cx + '" y1="' + (y - 26) + '" x2="' + cx + '" y2="' + (y + h * 0.72) + '" class="pln"/><path d="M' + (cx - 16) + ',' + (y + h * 0.72 - 6) + 'L' + (cx + 16) + ',' + (y + h * 0.72 + 6) + 'M' + (cx - 16) + ',' + (y + h * 0.72 + 6) + 'L' + (cx + 16) + ',' + (y + h * 0.72 - 6) + '" class="pln"/><circle cx="' + cx + '" cy="' + (y - 38) + '" r="12" class="pbc"/>' + T(cx, y - 34, 'M', 'pbt') + (o.agit !== true ? T(cx + 26, y - 34, o.agit, 'plab', 'start') : ''); }
-    g += T(x + w / 2, y + h / 2 + (o.level != null ? -6 : 4), lab, 'plab');
-    if (o.sub) g += T(x + w / 2, y + h / 2 + 12, o.sub, 'psub');
+    if (o.agit) { const cx = x + w / 2; g += '<line x1="' + cx + '" y1="' + (y - 26) + '" x2="' + cx + '" y2="' + (y + h * 0.4) + '" class="pln"/><path d="M' + (cx - 16) + ',' + (y + h * 0.4 - 6) + 'L' + (cx + 16) + ',' + (y + h * 0.4 + 6) + 'M' + (cx - 16) + ',' + (y + h * 0.4 + 6) + 'L' + (cx + 16) + ',' + (y + h * 0.4 - 6) + '" class="pln"/><circle cx="' + cx + '" cy="' + (y - 38) + '" r="12" class="pbc"/>' + T(cx, y - 34, 'M', 'pbt') + (o.agit !== true ? T(cx - 18, y - 34, o.agit, 'plab', 'end') : ''); }
+    const ly = o.agit ? y + h * 0.66 : y + h / 2 - (o.sub ? 4 : -4);
+    g += T(x + w / 2, ly, lab, 'plab');
+    if (o.sub) g += T(x + w / 2, ly + 16, o.sub, 'psub');
     return g;
   }
   function pump(x, y, lab, dir) {

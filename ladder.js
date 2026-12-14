@@ -109,8 +109,8 @@ window.LAD = (() => {
   function size(n) {
     if (n.k === 'ser') { let w = 0, up = 0, dn = 0; for (const it of n.items) { const s = size(it); w += s.w; up = Math.max(up, s.wo); dn = Math.max(dn, s.h - s.wo); } if (!n.items.length) { w = 30; up = WO; dn = RH - WO; } return (n.sz = { w, h: up + dn, wo: up }); }
     if (n.k === 'par') { let w = 0, h = 0; const ss = n.paths.map(size); for (const s of ss) { w = Math.max(w, s.w); h += s.h; } return (n.sz = { w: w + 2 * PAD, h, wo: ss[0].wo }); }
-    if (BOX.has(n.op)) { const rows = argLabel(n.op, n.args).length; const w = 196, h = 38 + rows * 17 + 14; return (n.sz = { w, h: Math.max(RH, h + 10), wo: WO }); }
-    return (n.sz = { w: CW, h: RH, wo: WO });
+    if (BOX.has(n.op)) { const rows = argLabel(n.op, n.args).length; const w = /^(TON|TOF|RTO|CTU|CTD)$/.test(n.op) ? 214 : 186, h = 38 + rows * 17 + 14; return (n.sz = { w, h: Math.max(RH, h + 10), wo: WO }); }
+    return (n.sz = { w: Math.max(CW, String(n.args[0] || '').length * 7.8 + 16), h: RH, wo: WO });
   }
   const isOut = n => n.k === 'ins' ? OUTS.has(n.op) : n.k === 'par' ? n.paths.every(p => p.items.length && p.items.every(isOut)) : false;
 

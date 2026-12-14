@@ -15,8 +15,8 @@ window.LADLAB = (() => {
     if (op === 'WIRE') g += '<text x="45" y="58" class="ldesc" text-anchor="middle">wire</text>';
     else if (op === 'XIC' || op === 'XIO') { g += '<path d="M38,21V49M52,21V49" stroke="' + c + '" stroke-width="3"/>'; if (op === 'XIO') g += '<path d="M39,47L51,23" stroke="' + c + '" stroke-width="2.4"/>'; }
     else if (op === 'ONS') g += '<rect x="27" y="24" width="36" height="22" rx="3" class="lbox' + (live ? ' hot' : '') + '"/>' + t(45, 39, 'ONS', 'lop');
-    else if (/^(GRT|LES|GEQ|LEQ|EQU|NEQ)$/.test(op)) g += '<rect x="12" y="20" width="66" height="30" rx="3" class="lbox' + (live ? ' hot' : '') + '"/>' + t(45, 33, op, 'lop') + t(45, 45, ({ GRT: '>', LES: '<', GEQ: '≥', LEQ: '≤', EQU: '=' }[op]) + ' ' + (a[1] != null ? a[1] : '?'), 'lv');
-    else if (/^(TON|TOF|RTO|CTU|CTD)$/.test(op)) g += '<rect x="12" y="18" width="66" height="34" rx="3" class="lbox' + (live ? ' hot' : '') + '"/>' + t(45, 32, op, 'lop') + t(45, 46, 'PRE ' + (a[1] != null ? a[1] : '?'), 'lv');
+    else if (/^(GRT|LES|GEQ|LEQ|EQU|NEQ)$/.test(op)) g += '<rect x="12" y="16" width="66" height="38" rx="3" class="lbox' + (live ? ' hot' : '') + '"/>' + t(45, 31, op, 'lop') + t(45, 48, ({ GRT: '>', LES: '<', GEQ: '≥', LEQ: '≤', EQU: '=' }[op]) + ' ' + (a[1] != null ? a[1] : '?'), 'lv');
+    else if (/^(TON|TOF|RTO|CTU|CTD)$/.test(op)) g += '<rect x="12" y="16" width="66" height="38" rx="3" class="lbox' + (live ? ' hot' : '') + '"/>' + t(45, 31, op, 'lop') + t(45, 48, 'PRE ' + (a[1] != null ? a[1] : '?'), 'lv');
     else { g += '<path d="M37,21Q28,35 37,49M53,21Q62,35 53,49" stroke="' + c + '" stroke-width="3" fill="none"/>'; const L = { OTL: 'L', OTU: 'U', RES: 'R' }[op]; if (L) g += t(45, 40, L, 'lop'); }
     return g;
   }

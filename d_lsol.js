@@ -70,22 +70,22 @@ choc: [
   S('PB01 (sugar added) → D3: agitate.', 'XIC(D2_Sugar)XIC(PB01)[OTL(D3_Mix),OTU(D2_Sugar)]'),
   S('Agitator M01 for 5 minutes.', 'XIC(D3_Mix)[OTE(M01),TON(T_Dis,300)]'),
   S('5 minutes done → D4: transfer to the mixing tank.', 'XIC(D3_Mix)XIC(T_Dis.DN)[OTL(D4_Xfer),OTU(D3_Mix)]'),
-  S('P1 runs while the dissolving tank has product (LLS01) [function 5].', 'XIC(D4_Xfer)XIC(LLS01)OTE(P1)'),
-  S('Dissolving tank empty → D_Done.', 'XIC(D4_Xfer)XIO(LLS01)[OTL(D_Done),OTU(D4_Xfer)]'),
+  S('P1 runs while the dissolving tank has product (LSL01) [function 5].', 'XIC(D4_Xfer)XIC(LSL01)OTE(P1)'),
+  S('Dissolving tank empty → D_Done.', 'XIC(D4_Xfer)XIO(LSL01)[OTL(D_Done),OTU(D4_Xfer)]'),
   S('Cooking tank, K1: water in through V02.', 'XIC(K1_Fill)OTE(V02)'),
   S('3,000 L = 3 pulses of FT02.', 'XIC(K1_Fill)XIC(FT02)CTU(C_FT02,3)'),
   S('Water in → K2: wait for chocolate powder.', 'XIC(K1_Fill)XIC(C_FT02.DN)[OTL(K2_Powder),OTU(K1_Fill)]'),
   S('PB02 (powder added) → K3: cook.', 'XIC(K2_Powder)XIC(PB02)[OTL(K3_Cook),OTU(K2_Powder)]'),
   S('Steam valve V03 for 30 minutes.', 'XIC(K3_Cook)[OTE(V03),TON(T_Cook,1800)]'),
   S('Cooking done → K4: steam off, pump to the mixing tank immediately.', 'XIC(K3_Cook)XIC(T_Cook.DN)[OTL(K4_Xfer),OTU(K3_Cook)]'),
-  S('P2 runs while the cooking tank has product (LLS02).', 'XIC(K4_Xfer)XIC(LLS02)OTE(P2)'),
-  S('Cooking tank empty → K_Done.', 'XIC(K4_Xfer)XIO(LLS02)[OTL(K_Done),OTU(K4_Xfer)]'),
+  S('P2 runs while the cooking tank has product (LSL02).', 'XIC(K4_Xfer)XIC(LSL02)OTE(P2)'),
+  S('Cooking tank empty → K_Done.', 'XIC(K4_Xfer)XIO(LSL02)[OTL(K_Done),OTU(K4_Xfer)]'),
   S('Both transfers done → M1: mix in the mixing tank.', 'XIC(D_Done)XIC(K_Done)[OTL(M1_Mix),OTU(D_Done),OTU(K_Done)]'),
   S('Agitator M02 for 200 s [function 3].', 'XIC(M1_Mix)[OTE(M02),TON(T_Mix,200)]'),
   S('Mixing done → M2: transfer through the heat exchanger.', 'XIC(M1_Mix)XIC(T_Mix.DN)[OTL(M2_Cool),OTU(M1_Mix)]'),
-  S('P3 runs while the mixing tank has product (LLS03); ice water valve V04 open.', 'XIC(M2_Cool)[XIC(LLS03)OTE(P3),OTE(V04)]'),
+  S('P3 runs while the mixing tank has product (LSL03); ice water valve V04 open.', 'XIC(M2_Cool)[XIC(LSL03)OTE(P3),OTE(V04)]'),
   S('Warning light if the product leaving the exchanger is not below 10 °C [function 4].', 'XIC(P3)GEQ(TT01,10)OTE(Warn_LT)'),
-  S('Mixing tank empty → finished, ready for the next batch.', 'XIC(M2_Cool)XIO(LLS03)[OTU(M2_Cool),OTU(Cycle)]')
+  S('Mixing tank empty → finished, ready for the next batch.', 'XIC(M2_Cool)XIO(LSL03)[OTU(M2_Cool),OTU(Cycle)]')
 ],
 
 /* ---------------- Final Dec 2019: UHT milk sterilisation ---------------- */
@@ -102,9 +102,9 @@ milk: [
   S('CV1 enabled in production: LIC01 (PID in the PLC) holds LT01 at 50 %.', 'XIC(Prod)OTE(CV1_Enable)'),
   S('P2 (on its VFD) runs in either mode while the holding tank has liquid (LT01 > 5 %).', '[XIC(Steril),XIC(Prod)]GRT(LT01,5)OTE(P2)'),
   S('Speed reference for the VFD: 6600 L/h in production (FIC02 trims it in practice).', 'XIC(Prod)MOV(6600,P2_Flow_SP)'),
-  S('Steam control valve CV2 (TIC03) enabled while P2 runs: set point 99 °C when sterilising, 140 °C in production.', 'XIC(P2)OTE(CV2_Enable)'),
-  S('', 'XIC(Steril)MOV(99,TIC03_SP)'),
-  S('', 'XIC(Prod)MOV(140,TIC03_SP)'),
+  S('Steam control valve CV2 (TIC01) enabled while P2 runs: set point 99 °C when sterilising, 140 °C in production.', 'XIC(P2)OTE(CV2_Enable)'),
+  S('', 'XIC(Steril)MOV(99,TIC01_SP)'),
+  S('', 'XIC(Prod)MOV(140,TIC01_SP)'),
   S('3-way valve XV03: energised (to aseptic tank) only in production with TT01 ≥ 140 °C. Otherwise milk/water goes round the diversion line.', 'XIC(Prod)GEQ(TT01,140)OTE(XV03_ToAseptic)'),
   S('Sterile air at 3 bar: vent valve PV04 opens when PT04 rises above 3 bar (PIC04).', 'GRT(PT04,3)OTE(PV04_Vent)')
 ],
@@ -124,8 +124,8 @@ grape: [
   S('Mixed → step 4: green light, wait for Transfer Out.', 'XIC(S3_Mix)XIC(T_Mix.DN)[OTL(S4_Ready),OTU(S3_Mix)]'),
   S('', 'XIC(S4_Ready)OTE(Green_LT)'),
   S('Operator presses Transfer Out → step 5.', 'XIC(S4_Ready)XIC(PB_Transfer)[OTL(S5_Out),OTU(S4_Ready)]'),
-  S('P3 empties Tank 2 while the low-level switch LLS still detects liquid.', 'XIC(S5_Out)XIC(LLS)OTE(P3)'),
-  S('LLS no longer active → stop; clear the P1 fault for the next batch (after repair).', 'XIC(S5_Out)XIO(LLS)[OTU(S5_Out),OTU(P1_Fault)]')
+  S('P3 empties Tank 2 while the low-level switch LSL01 still detects liquid.', 'XIC(S5_Out)XIC(LSL01)OTE(P3)'),
+  S('LSL01 no longer active → stop; clear the P1 fault for the next batch (after repair).', 'XIC(S5_Out)XIO(LSL01)[OTU(S5_Out),OTU(P1_Fault)]')
 ],
 
 /* ---------------- Mock papers ---------------- */
