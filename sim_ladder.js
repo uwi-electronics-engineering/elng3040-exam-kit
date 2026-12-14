@@ -156,7 +156,7 @@ window.LADLAB = (() => {
           outs += '<div class="lc out' + (o ? ' has' : '') + (sel && sel.ri === ri && sel.z === 'o' && sel.r === r ? ' sel' : '') + '" data-drop="out" data-ri="' + ri + '" data-r="' + r + '" ' + (o ? 'data-drag="out"' : '') + ' style="grid-row:' + (r + 1) + '"><svg viewBox="0 0 90 70" preserveAspectRatio="none">' + s + '</svg></div>';
         }
         return '<div class="lrung' + (an.err && !an.empty ? ' bad' : '') + '"><div class="lrh"><span>Rung ' + String(ri).padStart(3, '0') + '</span>' + (an.err ? '<span class="lerr' + (an.empty ? ' muted' : '') + '">' + E(an.err.replace(/^Rung \d+: /, '')) + '</span>' : '<code class="ltxt">' + E(an.text) + '</code>') + '<span class="row" style="gap:4px"><button class="btn sm" data-rup="' + ri + '" title="Move rung up" aria-label="Move rung up">↑</button><button class="btn sm" data-rdel="' + ri + '" aria-label="Delete rung">Delete</button></span></div>' +
-          '<div class="lrbody"><div class="rail l' + (running ? ' on' : '') + '"></div><div class="lin">' + cells + '</div><div class="lgap' + (running && pout ? ' on' : '') + '"></div><div class="lout">' + outs + '</div><div class="rail r"></div></div></div>';
+          '<div class="lrbody"><div class="llrail l' + (running ? ' on' : '') + '"></div><div class="lin">' + cells + '</div><div class="lgap' + (running && pout ? ' on' : '') + '"></div><div class="lout">' + outs + '</div><div class="llrail r"></div></div></div>';
       }).join('');
       $('#llGrid').innerHTML = html;
       for (const b of root.querySelectorAll('[data-rdel]')) b.onclick = () => { if (rungs.length === 1) rungs = [blank()]; else rungs.splice(+b.dataset.rdel, 1); save(); compile(); drawGrid(); };

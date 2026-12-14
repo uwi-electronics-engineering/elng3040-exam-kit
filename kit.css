@@ -56,7 +56,7 @@ table.iot td:first-child{white-space:nowrap}
 .lrh .ltxt{font-size:11.5px;color:var(--cyd);background:none;border:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lerr{color:#e0a100;flex:1}.lerr.muted{color:var(--mut)}
 .lrbody{display:flex;align-items:stretch}
-.rail{width:5px;background:var(--ver);border-radius:2px;flex:none}
+.llrail{width:5px;background:var(--ver);border-radius:2px;flex:none}
 .lin{display:grid;grid-template-columns:repeat(6,90px);grid-template-rows:repeat(3,70px)}
 .lgap{flex:1;min-width:24px;height:70px;background:linear-gradient(var(--lwire),var(--lwire)) center/100% 2.4px no-repeat}.lgap.on{background:linear-gradient(var(--lon),var(--lon)) center/100% 2.4px no-repeat}
 .lout{display:grid;grid-template-columns:90px;grid-template-rows:repeat(3,70px)}
