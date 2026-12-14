@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELNG3040 Industrial Automation · Final Exam Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: a senior student's revision binder for a design-heavy automation course: practical, exam-first.
+   IDEA: a control-room panel: black HMI glass, orange energised rungs, light-brown (#d2a679) for anything you can touch.
+   PICTURE: the final-exam blueprint (Section 1 theory 40, Section 2 P&ID + ladder 60) over a faint ladder rung and tank.
+   COLOUR and TYPE: near-black, orange #ff8a1f (the subcommittee colour) with light brown for interactive parts. Bookman Old Style / Libre Baskerville / Times New Roman, KaTeX for maths, JetBrains Mono for tags.
+   LAYOUT: black header band with logo, sticky tab row, one view at a time; guides use a topic rail beside a reading column. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0a09;--ink:#f3ede8;--mut:#a69d96;--line:#2a2421;--soft:#16120f;--ver:#ff8a1f;--verd:#ffa346;--cy:#d2a679;--cyd:#ecd0ae;--ok:#5fd38f;--bad:#ff7b6b;--code:#000;--codeink:#f2e9e3;--serif:"Bookman Old Style","Bookman","URW Bookman","URW Bookman L","Libre Baskerville",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--serif);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:23px;margin-top:1.4em}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{background:var(--soft);border:1px solid var(--line);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{overflow-x:auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.katex{font-size:1.06em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.7em 0}
+main section.on{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(900px 420px at 88% 18%,rgba(210,166,121,.16) 0%,transparent 60%),radial-gradient(1100px 520px at 70% 40%,#2a1606 0%,#000 62%);color:#fff;border-bottom:3px solid var(--ver);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(38px,6vw,72px);margin:0}.hero h1 span{color:var(--ver)}.hero h1 em{font-style:normal;color:var(--cy)}
+.hero .wrap{position:relative}
+.wave{position:absolute;right:0;top:0;height:100%;width:min(62%,760px);opacity:.3}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.brand img{width:clamp(72px,9vw,104px);height:auto;border-radius:50%;box-shadow:0 0 0 3px #000,0 0 0 5px var(--ver),0 0 38px rgba(255,138,31,.45);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px #000,0 0 0 5px var(--cy),0 0 60px rgba(210,166,121,.55)}}
+.prop{font-weight:700;font-size:clamp(16px,2vw,20px);color:#fff}
+.org{color:var(--ver);font-style:italic;font-size:14px}
+.hero p{max-width:64ch;margin:.7em 0 0;font-size:17px;color:#e9e1db}
+.luck{display:inline-block;margin-top:16px;background:var(--ver);color:#111;font-weight:700;padding:8px 16px;border-radius:999px;font-size:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:600}
+.bp{display:grid;grid-template-columns:repeat(100,minmax(0,1fr));gap:8px;margin-top:28px}
+.q{background:#17130f;color:var(--ink);border:1px solid #2e2723;border-radius:6px;padding:14px 14px 12px;text-decoration:none;display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.q:hover{transform:translateY(-3px);border-color:var(--cy);box-shadow:0 8px 24px rgba(210,166,121,.18)}
+.q b{font-size:22px;line-height:1.1;color:#fff}.q span{font-size:14px;line-height:1.35}.q i{font-style:normal;font-weight:700;font-size:13px;color:var(--cy)}
+.q .bar2{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ver),var(--cy));margin-bottom:6px}
+@media(max-width:760px){.bp{grid-template-columns:1fr}.bp .q{grid-column:auto!important}}
+</style>
+<header class="hero">
+ <svg class="wave" style="opacity:.22" viewBox="0 0 640 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <g fill="none" stroke-linecap="round">
+   <line x1="250" y1="60" x2="250" y2="380" stroke="#ff8a1f" stroke-width="4"/><line x1="620" y1="60" x2="620" y2="380" stroke="#ff8a1f" stroke-width="4"/>
+   <path d="M250,120H320M340,120H420M440,120H540M580,120H620" stroke="#ff8a1f" stroke-width="3"/>
+   <path d="M320,104V136M340,104V136M420,104V136M440,104V136" stroke="#ff8a1f" stroke-width="3"/><path d="M421,134L439,106" stroke="#ff8a1f" stroke-width="2.5"/>
+   <path d="M548,104Q538,120 548,136M572,104Q582,120 572,136" stroke="#ff8a1f" stroke-width="3"/>
+   <path d="M300,120V180H360V120" stroke="#d2a679" stroke-width="3"/><path d="M320,164V196M340,164V196" stroke="#d2a679" stroke-width="3"/>
+   <path d="M250,260H300M320,260H380" stroke="#d2a679" stroke-width="3" opacity=".8"/><path d="M300,244V276M320,244V276" stroke="#d2a679" stroke-width="3" opacity=".8"/>
+   <rect x="390" y="234" width="120" height="70" rx="4" stroke="#d2a679" stroke-width="2.5" opacity=".8"/><path d="M510,260H620" stroke="#d2a679" stroke-width="3" opacity=".8"/>
+   <path d="M250,340H560M560,340H620" stroke="#ff8a1f" stroke-width="2" opacity=".5"/>
+  </g>
+  <text x="400" y="258" fill="#d2a679" font-family="serif" font-size="16" opacity=".9">TON</text><text x="400" y="280" fill="#d2a679" font-family="serif" font-size="13" opacity=".8">Preset 300 s</text>
+  <text x="312" y="96" fill="#ff8a1f" font-family="serif" font-size="14">Start</text><text x="420" y="96" fill="#ff8a1f" font-family="serif" font-size="14">Stop</text><text x="548" y="96" fill="#ff8a1f" font-family="serif" font-size="14">Motor</text>
+ </svg>
+ <div class="wrap band">
+  <div class="brand"><img src="logo.png" alt="Electronics Engineering, UWI Mona emblem" width="96" height="96"><div><div class="prop">Property of the Electronics Subcommittee</div><div class="org">Electronics Engineering · UWI Mona · Invicti per designum</div></div></div>
+  <h1>ELNG3040 <span>Industrial</span> <em>Automation</em></h1>
+  <p>Final exam kit. Every lecture topic (PLCs and HMIs, P&amp;IDs, ladder logic, 4–20 mA loops, 3-phase motors, PID, noise and wiring, industrial networks, HART and Profibus, encoders, hazardous areas) rebuilt for revision: topic guides, a narrated lesson, two drag-and-drop labs for symbols and ladder logic, concept simulators, a cheat sheet, a formula sheet, flashcards, an MCQ bank, every past paper solved and explained, and mock finals in the exam layout.</p>
+  <div class="luck">Good luck on your exam. You've got this.</div>
+  <div class="meta"><span>Final exam: 2 hours · Section 1 theory [40] + Section 2 P&amp;ID and ladder logic design [60] · answer ALL · non-programmable calculator</span><span>Layout below is the December 2025 final</span></div>
+  <div class="bp" id="blueprint">
+   <a class="q" href="#guides" data-guide="loop" style="grid-column:span 40"><div class="bar2"></div><b>Section 1 · 40</b><span>Theory: 4–20 mA loop and scaling, HART, Profibus, temperature class and IP rating, motor overload sizing.</span><i>Questions A–F, 5–10 marks each</i></a>
+   <a class="q" href="#guides" data-guide="pid" style="grid-column:span 18"><div class="bar2"></div><b>2A · 15</b><span>Draw the P&amp;ID for the process.</span><i>Tags, bubbles, line types</i></a>
+   <a class="q" href="#guides" data-guide="design" style="grid-column:span 42"><div class="bar2"></div><b>2B · 45</b><span>Ladder logic for an Allen-Bradley PLC from a functional design (juice, punch, milk, chocolate milk...).</span><i>Latches, TON, CTU, compares, 15 marks for neat design</i></a>
+  </div>
+</div>
+ </div>
+</header>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(11,10,9,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--ver);color:#111}
+nav.tabs a:hover{background:var(--soft)}nav.tabs a[aria-current=page]:hover{background:var(--ver)}
+nav.tabs a.simtab{color:var(--cy)}nav.tabs a.simtab[aria-current=page]{background:var(--cy);color:#2a1a0a}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
+ <a href="#exam">Exam plan</a><a href="#advice">Test advice</a><a href="#slides">Lesson slides</a><a href="#guides">Topic guides</a><a href="#sims" class="simtab">Simulators &amp; labs</a><a href="#cheat">Cheat sheet</a><a href="#formulas">Formula sheet</a><a href="#cards">Flashcards</a><a href="#mcq">MCQ practice</a><a href="#tests">Past papers &amp; mocks</a>
+</div></nav>
+
+<style>
+main section{display:none}main section.on{display:block}
+.lead{color:var(--mut);max-width:72ch;margin:0 0 20px}
+.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--ver);border-color:var(--ver);color:#111}.btn.pri:hover{background:var(--verd)}
+.btn.cy{border-color:var(--cy);color:var(--cy)}.btn.cy:hover{background:rgba(210,166,121,.1)}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ic{width:18px;height:18px;flex:none}
+.cb{border:1px solid var(--line);background:var(--code);color:var(--codeink);border-radius:8px;padding:14px 16px;margin:12px 0;line-height:1.55;position:relative}
+.cb .cp{position:absolute;top:6px;right:6px;background:#2a221e;color:#f2e9e3;border:0;border-radius:6px;font-size:12px;padding:4px 8px}
+.out{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--cy);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-family:"JetBrains Mono";font-size:14px;white-space:pre-wrap}
+.note{border-radius:8px;padding:12px 16px;margin:14px 0;background:var(--soft);border:1px solid var(--line)}
+.note.exam{border-left:5px solid var(--ver)}.note.warn{border-left:5px solid #e0a100}.note.tip{border-left:5px solid var(--cy)}
+.note b.t{display:block;font-size:13px;margin-bottom:2px}
+.mathbox{background:#000;border:1px solid var(--line);border-left:4px solid var(--ver);border-radius:8px;padding:6px 16px;margin:12px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}
+svg.fc{width:100%;height:auto;max-width:760px;display:block;margin:12px auto;color:var(--ink)}
+svg.fc text{font:13px var(--serif);fill:currentColor}
+.plot{width:100%;max-width:720px;display:block;margin:10px auto;background:#000;border:1px solid var(--line);border-radius:10px}
+.plot text{font:12px var(--serif);fill:var(--mut)}
+.outscope{display:inline-block;font-size:12px;font-weight:700;color:#e0a100;border:1px solid #e0a100;border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<main>
+
+<style>
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0 0 28px}
+.stat{display:flex;align-items:center;gap:14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-align:left;transition:border-color .2s,transform .2s}
+.stat:hover{border-color:var(--cy);transform:translateY(-2px)}
+.ring{width:64px;height:64px;flex:none}
+.stat b{display:block;font-size:19px}.stat span{color:var(--mut);font-size:14px}
+</style>
+<section id="v-exam" class="band"><div class="wrap"><div class="dash" id="dash"></div><div id="examView"></div></div></section>
+
+<style>
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tip{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--ver);border-radius:12px;padding:18px 20px;position:relative}
+.tip:nth-child(even){border-left-color:var(--cy)}
+.tip .n{position:absolute;top:14px;right:18px;font-size:40px;font-weight:700;color:var(--ver);opacity:.25;line-height:1}
+.tip h3{margin:0 0 8px;font-size:21px;padding-right:40px}
+.tip p,.tip li{font-size:15.5px}
+.clock{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.clock div{background:#000;border:1px solid var(--line);border-radius:10px;padding:12px}
+.clock b{display:block;color:var(--cy);font-size:19px}.clock span{font-size:14px;color:var(--mut)}
+.links a{color:var(--cy)}
+</style>
+<section id="v-advice" class="band"><div class="wrap" id="adviceView"></div></section>
+
+<style>
+.deck{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:min(100%,calc(70vh * 16 / 9));margin:0 auto}
+.stage{aspect-ratio:16/9;background:#000;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--ver);border-radius:12px;padding:clamp(18px,4vw,44px);display:flex;flex-direction:column;overflow:auto;position:relative}
+.stage h3{font-size:clamp(24px,3.6vw,42px);margin:0 0 .4em;color:#fff}
+.stage ul{margin:0;padding-left:1.2em;font-size:clamp(15px,1.75vw,20px);line-height:1.5}
+.stage li{margin:.25em 0}
+.stage .mathbox{font-size:clamp(14px,1.6vw,19px)}
+.stage .num{position:absolute;right:18px;bottom:12px;font-size:13px;opacity:.6}
+.stage .tag{color:var(--cy);font-weight:700;font-size:14px;margin-bottom:6px}
+@media(max-width:700px){.stage{aspect-ratio:auto;min-height:440px}}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:12px}
+.dots button.on{background:var(--ver);color:#111;border-color:var(--ver)}
+.script{background:var(--soft);border-radius:8px;padding:12px 16px;color:var(--mut);font-size:15px}
+</style>
+<section id="v-slides" class="band"><div class="wrap" id="slideView"></div></section>
+
+<style>
+.gl{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start}
+.rail{position:sticky;top:76px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 90px);overflow:auto}
+.rail button{flex-shrink:0;line-height:1.35;text-align:left;border:0;background:transparent;color:var(--ink);padding:8px 12px;border-radius:8px;min-height:40px;font-size:15px}
+.rail button:hover{background:var(--soft)}
+.rail button.on{background:var(--ver);color:#111;font-weight:600}
+.rail .ex{color:var(--cy);font-weight:700;font-size:11px;margin-left:4px}
+.rail button.on .ex{color:#2a1a0a}
+.rail .grp{flex-shrink:0;font-size:12px;color:var(--mut);padding:12px 12px 4px;text-transform:none}
+.doc{max-width:80ch}
+.doc p{margin:.6em 0}
+.doc ul,.doc ol{padding-left:1.3em}.doc li{margin:.3em 0}
+.pill{display:inline-block;background:var(--ver);color:#111;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.pill.g{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+@media(max-width:900px){.gl{grid-template-columns:minmax(0,1fr)}.rail{position:static;flex-direction:row;overflow-x:auto;max-height:none}.rail button{flex:none;white-space:nowrap}.rail .grp{display:none}}
+</style>
+<section id="v-guides" class="band"><div class="wrap"><h2>Topic guides</h2><p class="lead">Every topic in the lecture slides and notes, explained simply from first principles, with worked examples from the past papers and the traps examiners like. Topics marked <b style="color:var(--cy)">FINAL</b> appear on the finals almost every year. Press Listen to have a guide read aloud.</p><div class="gl"><div class="rail" id="rail"></div><article class="doc" id="guideDoc"></article></div></div></section>
+
+<style>
+.simnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.simnav button{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:42px;font-size:15px}
+.simnav button:hover{border-color:var(--cy)}
+.simnav button.on{background:var(--cy);border-color:var(--cy);color:#2a1a0a;font-weight:700}
+.sim{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.sim{grid-template-columns:1fr}}
+.scope{background:#000;border:1px solid #3a2c20;border-radius:14px;padding:10px;box-shadow:inset 0 0 40px rgba(210,166,121,.06),0 10px 30px rgba(0,0,0,.4)}
+.scope canvas{width:100%;display:block;touch-action:none;border-radius:8px}
+.scope .cap{font-size:13px;color:var(--mut);padding:6px 4px 0}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h4{margin:0 0 8px;font-size:17px;color:var(--cy)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5em;gap:8px 10px;align-items:center;margin:8px 0}
+.ctl label{font-size:14.5px;white-space:nowrap}
+.ctl output{font-family:"JetBrains Mono";font-size:13.5px;text-align:right;color:var(--cyd)}
+input[type=range]{width:100%;accent-color:var(--cy);height:28px}
+.readout{font-size:15px;line-height:1.7;margin-top:10px}
+.readout .v{color:var(--cyd);font-family:"JetBrains Mono";font-size:14px}
+.warnchip{display:inline-block;background:rgba(255,123,107,.14);color:var(--bad);border:1px solid var(--bad);border-radius:8px;padding:4px 10px;font-size:14px;margin-top:8px}
+.okchip{display:inline-block;background:rgba(95,211,143,.12);color:var(--ok);border:1px solid var(--ok);border-radius:8px;padding:4px 10px;font-size:14px;margin-top:8px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink);padding:7px 12px;min-height:38px;font-size:14px}
+.seg button.on{background:var(--cy);color:#2a1a0a;font-weight:700}
+.simtext{margin-top:18px}
+.tut{background:linear-gradient(135deg,rgba(210,166,121,.10),rgba(255,138,31,.06));border:1px solid #3a2e22;border-left:5px solid var(--cy);border-radius:14px;margin:0 0 18px}
+.tut summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;list-style:none}
+.tut summary::-webkit-details-marker{display:none}
+.tut summary span{font-weight:700;color:var(--cy);font-size:17px}.tut summary span::before{content:'▸ ';display:inline-block;transition:transform .2s}.tut[open] summary span::before{content:'▾ '}
+.tut summary small{color:var(--mut);font-size:13.5px}
+.tutb{padding:0 18px 16px}.tutw{margin:0 0 10px}
+.tutg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}@media(max-width:900px){.tutg{grid-template-columns:1fr}}
+.tut h5{margin:6px 0 6px;font-size:15px;color:var(--verd)}.tut li{margin:0 0 7px;font-size:15px;line-height:1.55}
+[hidden]{display:none!important}
+/* number grids */.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.nl{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--mut)}.nl .inp{min-height:36px;padding:6px 8px}
+.inp{font:15px "JetBrains Mono";padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#000;color:var(--ink);width:100%;min-height:40px}
+</style>
+<section id="v-sims" class="band"><div class="wrap"><h2>Simulators &amp; labs</h2><p class="lead">Two main labs: the <b>Symbol Lab</b> (explore, then drag-and-drop every ladder, P&amp;ID, line and electrical symbol from the slides, and build instrument tags) and the <b>Ladder Logic Lab</b> (drag instructions and tags onto rungs, run a real PLC scan, and get your answer checked automatically). Five concept visualisers cover the 4–20 mA loop, PID tuning, encoders, 3-phase motors and hazardous-area ratings. Each opens with a short tutorial.</p><div class="simnav" id="simNav"></div><div id="simView"></div></div></section>
+
+<style>
+.sheet{columns:3 300px;column-gap:18px}
+.sheet .card{break-inside:avoid;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 18px;background:var(--bg)}
+.sheet .card h4{margin:0 0 6px;font-size:18px;color:var(--verd)}
+.sheet .card:nth-child(3n+2) h4{color:var(--cyd)}
+.sheet .card p,.sheet .card li{font-size:14.5px;margin:.25em 0}
+.sheet .card ul{padding-left:1.1em;margin:.3em 0}
+.sheet table{font-size:13.5px}.sheet th,.sheet td{padding:4px 6px}
+.sheet .mathbox{padding:2px 10px;font-size:14px}
+</style>
+<section id="v-cheat" class="band"><div class="wrap"><h2>Cheat sheet</h2><p class="lead">The whole course on one page: definitions, rules and traps. Read it the night before and again the morning of the exam.</p><div class="sheet" id="cheatView"></div></div></section>
+<section id="v-formulas" class="band"><div class="wrap"><h2>Formula sheet</h2><p class="lead">Every formula and table you need, each with a quick example: 4–20 mA scaling, 3-phase power and overload sizing, temperature classes, IP digits, encoder resolution, timer and counter maths.</p><div class="sheet" id="formView"></div></div></section>
+
+<style>
+.fcwrap{max-width:740px;margin:0 auto}
+.flip{perspective:1400px;cursor:pointer;margin:14px 0}
+.flip .in{position:relative;min-height:320px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.front{background:#000;color:#fff;border:2px solid var(--line)}
+.front .fq{font-weight:700;font-size:clamp(21px,3vw,28px);line-height:1.3}
+.back{background:var(--soft);border:2px solid var(--cy);transform:rotateY(180deg);font-size:17px}
+.face small{position:absolute;top:12px;left:16px;font-size:12px;font-weight:700;color:var(--ver)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ver),var(--cy))}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);min-height:44px}
+</style>
+<section id="v-cards" class="band"><div class="wrap"><h2>Flashcards</h2><p class="lead">Tap a card (or press Space) to flip it. Arrow keys move between cards. Mark each one so you know which to revisit.</p><div class="fcwrap" id="cardView"></div></div></section>
+
+<style>
+.mq-setup{display:grid;gap:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;transition:all .15s}
+.chip:hover{border-color:var(--cy)}
+.chip.on{background:var(--ver);border-color:var(--ver);color:#111;font-weight:700}
+.chip small{opacity:.75;font-size:12px}
+.grp h4{margin:0 0 8px;font-size:16px;color:var(--mut);font-weight:400}
+.mq-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mq-card{background:var(--soft);border:1px solid var(--line);border-top:4px solid var(--ver);border-radius:16px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mq-card .tag{color:var(--cy);font-weight:700;font-size:14px}
+.mq-card .qt{font-size:clamp(18px,2.1vw,22px);font-weight:700;margin:6px 0 4px}
+.mopt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:52px;font-size:16px;margin:8px 0;transition:border-color .15s,transform .15s}
+.mopt:hover:not([disabled]){border-color:var(--cy);transform:translateX(3px)}
+.mopt .L{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);font-weight:700}
+.mopt.sel{border-color:var(--ver)}.mopt.sel .L{background:var(--ver);color:#111}
+.mopt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}.mopt.right .L{background:var(--ok);color:#111}
+.mopt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}.mopt.wrong .L{background:var(--bad);color:#111}
+.nav-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+.nav-dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12px}
+.nav-dots .cur{border-color:var(--cy);box-shadow:0 0 0 2px var(--cy)}.nav-dots .ans{background:#3a2a1c}
+.timer{font-family:"JetBrains Mono";font-size:20px;font-weight:600;color:var(--cy)}
+.timer.low{color:var(--bad);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.4}}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:640px){.res{grid-template-columns:1fr}}
+.big-ring{width:180px;height:180px}
+.wrongs details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--soft)}
+.wrongs summary{cursor:pointer;font-weight:700}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.kbd{font-family:"JetBrains Mono";font-size:12px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--mut)}
+</style>
+<section id="v-mcq" class="band"><div class="wrap"><h2>MCQ practice</h2><p class="lead" id="mcqLead">Original multiple-choice questions on every topic, modelled on the mid-semester papers and past finals. Every numerical answer was checked by computer. Pick your topics, choose a mode and go. Keys: <span class="kbd">A</span>–<span class="kbd">D</span> to answer, <span class="kbd">Enter</span> for next.</p><div id="mcqView"></div></div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:10px}
+.tgh{margin:20px 0 8px;font-size:15px;color:var(--mut);font-weight:700}
+.tc{border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:5px;transition:border-color .15s}
+.tc:hover{border-color:var(--cy)}.tc.on{border-color:var(--ver);box-shadow:inset 0 0 0 1px var(--ver)}
+.tc b{font-size:18px;line-height:1.15}.tc span{color:var(--mut);font-size:13.5px}
+.sec{margin:28px 0 8px;padding-top:14px;border-top:3px solid var(--ver)}
+.sec h3{margin:0}
+.qq{border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px;flex-wrap:wrap}
+.qh b{font-size:20px}.qh span{color:var(--mut);font-size:14px;white-space:nowrap}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-size:15.5px}
+.opt:hover:not([disabled]){border-color:var(--cy)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt[disabled]{cursor:default}
+.sol{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.sol h4{margin:0 0 4px;font-size:18px;color:var(--cyd)}
+textarea{width:100%;min-height:90px;font:15px "JetBrains Mono";padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink)}
+.score{position:sticky;top:62px;z-index:5;background:var(--soft);border:1.5px solid var(--ver);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.score b{font-size:22px}
+.verdict{font-weight:700}.verdict.y{color:var(--ok)}.verdict.n{color:var(--bad)}
+</style>
+<section id="v-tests" class="band"><div class="wrap"><h2>Past papers &amp; mock finals</h2><p class="lead">Every paper in your folders, solved: the finals of 2019, 2021, 2023, May 2024 and December 2025, and the 2024, 2025 and photographed mid-semester papers. Section 2 answers include a drawn P&amp;ID, a complete Allen-Bradley ladder program rung by rung, and the reasoning behind each rung. Mock finals follow the exam layout: Section 1 theory [40], Section 2 one industrial ladder-logic design [60]. Try each question first, reveal the solution, then mark yourself. Papers have a built-in exam timer.</p><div id="testView"></div></div></section>
+</main>
+
+<style>
+.vfab{position:fixed;right:16px;bottom:16px;z-index:39;display:flex;align-items:center;gap:6px;background:#000;color:var(--ink);border:1.5px solid var(--cy);border-radius:999px;min-height:42px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.vfab:hover{background:var(--cy);color:#111}
+.audio.on~.vfab{display:none}
+.vpanel{position:fixed;right:16px;bottom:72px;z-index:45;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:#0d0b0a;border:1.5px solid var(--cy);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px}
+.vhead{display:flex;justify-content:space-between;align-items:center}.vhead b{color:var(--cy);font-size:17px}
+.vx{background:transparent;border:0;color:var(--ink);font-size:24px;cursor:pointer;line-height:1;min-width:36px;min-height:36px}
+.vpanel label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mut)}
+.vpanel label small{color:var(--cy)}
+.vpanel select{background:#000;color:var(--ink);border:1px solid #3a2e22;border-radius:10px;min-height:40px;padding:6px 10px;font:inherit;font-size:14px}
+.vpanel input[type=range]{accent-color:var(--cy)}
+.vquick{display:flex;flex-wrap:wrap;gap:6px}.vquick button{font-size:13px}
+.vquick button.on{background:var(--cy);color:#111;border-color:var(--cy)}
+.vrow{display:flex;gap:8px;flex-wrap:wrap}.vnote{margin:0;font-size:12.5px;color:var(--mut);line-height:1.45}
+.lqwrap{margin-top:34px;padding-top:18px;border-top:2px solid var(--line)}
+.lqtitle{color:var(--cy)}.lqintro{color:var(--mut)}
+.lq{border:1px solid #3a2e22;border-left:4px solid var(--ver);border-radius:12px;padding:14px 18px;margin:14px 0;background:rgba(255,138,31,.04)}
+.lqh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.lqh b{color:var(--ver);font-size:17px}
+.lqs{margin-top:10px}.lqs summary{cursor:pointer;color:var(--cy);font-weight:700;padding:6px 0}
+.lq .out{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;white-space:pre;overflow-x:auto}
+table.nohead td{text-align:center;padding:4px 8px}
+.lqsb{border-top:1px dashed #3a2e22;margin-top:6px;padding-top:8px}
+.audio{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;background:#000;color:var(--ink);border:1.5px solid var(--cy);border-radius:999px;padding:6px 8px 6px 18px;display:none;align-items:center;gap:8px;max-width:calc(100vw - 24px);box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.audio.on{display:flex}
+.audio span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;max-width:46vw}
+.audio button,.audio select{background:transparent;color:var(--ink);border:1px solid rgba(127,127,127,.5);border-radius:999px;min-height:38px;padding:4px 12px;font-size:14px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<div class="audio" id="audio" role="region" aria-label="Audio player"><span id="aText">Reading</span><button id="aPause">Pause</button><button id="aStop">Stop</button><select id="aRate" aria-label="Speed"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select><button id="aVoice" aria-haspopup="dialog" aria-controls="vPanel">Voice</button></div>
+<button class="vfab" id="vFab" aria-haspopup="dialog" aria-controls="vPanel" title="Choose the reading voice"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg><span>Voice</span></button>
+<div class="vpanel" id="vPanel" role="dialog" aria-label="Voice settings" hidden>
+ <div class="vhead"><b>Reading voice</b><button class="vx" id="vClose" aria-label="Close">×</button></div>
+ <label>Voice<select id="vSel"></select></label>
+ <div class="vquick" id="vQuick"></div>
+ <label><span>Pitch: <small id="vPitchV">normal</small></span><input type="range" id="vPitch" min="0.6" max="1.4" step="0.05" value="1"></label>
+ <label>Speed<select id="vRate"><option value="0.85">0.85× (slower)</option><option value="1">1× (normal)</option><option value="1.15">1.15×</option><option value="1.3">1.3× (faster)</option></select></label>
+ <div class="vrow"><button class="btn sm pri" id="vTest">Test this voice</button><button class="btn sm" id="vReset">Reset</button></div>
+ <p class="vnote">The voices come from your own device and browser, so the list is different on a phone, a laptop, Chrome or Safari. Your choice is saved for next time.</p>
+</div>
+
+<footer class="band"><div class="wrap row" style="gap:16px;align-items:center"><img src="logo.png" alt="" width="48" height="48" style="border-radius:50%"><div>Property of the Electronics Subcommittee, Electronics Engineering, UWI Mona. Prepared for ELNG3040 Industrial Automation by Christina Stewart (Electronics Rep.). Built from the course lecture slides and notes and the past final and mid-semester papers. Audio uses your device's built-in voice. <b style="color:var(--ver)">Good luck on the exam!</b></div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="ladder.js"></script>
+<script src="pid.js"></script>
+<script src="d_guides.js"></script>
+<script src="d_guides2.js"></script>
+<script src="d_slides.js"></script>
+<script src="d_sheets.js"></script>
+<script src="d_cards.js"></script>
+<script src="d_advice.js"></script>
+<script src="d_mcq.js"></script>
+<script src="d_lsol.js"></script>
+<script src="d_pids.js"></script>
+<script src="d_pids2.js"></script>
+<script src="d_pp1.js"></script>
+<script src="d_pp2.js"></script>
+<script src="d_mocks.js"></script>
+<script src="d_ladq.js"></script>
+<script src="d_tut.js"></script>
+<script src="sim_ladder.js"></script>
+<script src="sim_symbols.js"></script>
+<script src="sims.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
